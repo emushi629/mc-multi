@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MineColonies ガイド</title>
+<meta name="description" content="MC Multi サーバーで MineColonies（町づくりMOD）を始める人向けのガイド">
+<link rel="icon" href="icons/minecolonies.png">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1f3a2c; --paper: #fdfbf5; --ink: #2b2b2b; --line: #ddd5c5; --card: #fff;
+    --green: #2a6b42; --teal: #2f7d7a; --muted: #555; --sub: #4f6b5a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 500; color: var(--ink);
+    background: var(--bg);
+    background-image:
+      linear-gradient(45deg, rgba(255,255,255,.04) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.04) 75%),
+      linear-gradient(45deg, rgba(255,255,255,.04) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.04) 75%);
+    background-size: 40px 40px; background-position: 0 0, 20px 20px;
+    padding: 24px 16px 40px;
+  }
+  .page { max-width: 960px; margin: 0 auto; background: var(--paper); border: 5px solid #13261c; border-radius: 18px; padding: 28px clamp(16px, 4vw, 40px); }
+  header { text-align: center; margin-bottom: 12px; }
+  .back { display: inline-block; font-size: 14px; color: var(--green); margin-bottom: 10px; }
+  .tag { display: inline-block; font-family: "DotGothic16"; background: var(--teal); color: #fff; font-size: 18px; padding: 3px 14px; border-radius: 6px; }
+  h1 { font-family: "DotGothic16"; font-size: clamp(30px, 6.5vw, 48px); color: var(--bg); margin-top: 8px; line-height: 1.15; }
+  .sub { font-size: 16px; color: var(--sub); margin-top: 6px; line-height: 1.6; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 16px 0 4px; }
+  nav a { font-size: 15px; font-weight: 800; color: var(--teal); background: #fff; border: 2px solid var(--teal); border-radius: 16px; padding: 3px 12px; text-decoration: none; }
+  nav a:hover { background: var(--teal); color: #fff; }
+
+  h2 { font-family: "DotGothic16"; font-size: 24px; margin: 28px 0 10px; display: flex; align-items: center; gap: 10px; scroll-margin-top: 12px; }
+  h2::after { content: ""; flex: 1; height: 3px; background: currentColor; opacity: .25; border-radius: 2px; }
+  .s1 { color: #2a6b42; } .s2 { color: #23628f; } .s3 { color: #b0452e; } .s4 { color: #6b4fa0; } .s6 { color: #8a5a1f; } .s7 { color: #2f7d7a; }
+
+  .lead { font-size: 15px; color: #444; line-height: 1.8; margin-bottom: 10px; }
+  .tips { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  .tip { background: var(--card); border: 3px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .tip.wide { grid-column: 1 / -1; }
+  .tip h3 { font-size: 17px; font-weight: 800; color: var(--bg); margin-bottom: 6px; }
+  .tip p, .tip li { font-size: 15px; line-height: 1.8; color: #444; }
+  .tip ol, .tip ul { padding-left: 1.4em; }
+  .tip .en { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+  kbd, .b { display: inline-block; font-family: "DotGothic16"; font-size: 14px; background: #6f6f6f; color: #fff; border: 2px solid #2b2b2b; border-radius: 3px; padding: 0 6px; line-height: 1.5; }
+  .it { font-weight: 800; color: var(--teal); }
+
+  .steps { counter-reset: st; display: grid; gap: 10px; }
+  .step { counter-increment: st; background: var(--card); border: 3px solid var(--line); border-radius: 12px; padding: 12px 14px 12px 58px; position: relative; }
+  .step::before { content: counter(st); position: absolute; left: 12px; top: 12px; width: 34px; height: 34px; border-radius: 8px; background: var(--teal); color: #fff; font-family: "DotGothic16"; font-size: 20px; display: grid; place-items: center; }
+  .step h3 { font-size: 17px; font-weight: 800; color: var(--bg); margin-bottom: 4px; }
+  .step p, .step li { font-size: 15px; line-height: 1.8; color: #444; }
+  .step ul { padding-left: 1.3em; }
+
+  .recipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
+  .rc { background: #f7f4ec; border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .rc .t { font-weight: 800; color: var(--bg); font-size: 15px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 42px); gap: 3px; margin: 6px 0; }
+  .grid3 span { width: 42px; height: 42px; letter-spacing: -.5px; border: 2px solid #8b8b8b; background: #c6c6c6; border-radius: 3px; font-size: 11px; font-weight: 800; display: grid; place-items: center; color: #222; line-height: 1; text-align: center; }
+  .grid3 span:empty { background: #b5b5b5; }
+  .rc .d { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .order { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+  .order div { background: var(--card); border: 3px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: #444; line-height: 1.6; }
+  .order b { display: block; font-size: 16px; color: var(--bg); }
+  .order small { color: var(--muted); font-size: 12px; }
+  .order .n { display: inline-block; font-family: "DotGothic16"; background: var(--teal); color: #fff; border-radius: 4px; padding: 0 6px; margin-right: 6px; font-size: 13px; }
+
+  .faq details { background: var(--card); border: 3px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  .faq summary { cursor: pointer; font-size: 16px; font-weight: 800; color: var(--bg); }
+  .faq details[open] summary { margin-bottom: 6px; }
+  .faq p, .faq li { font-size: 15px; line-height: 1.8; color: #444; }
+  .faq ul { padding-left: 1.3em; }
+
+  .note { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+  a { color: var(--green); }
+  footer { margin-top: 28px; font-size: 14px; color: #777; text-align: center; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="back" href="./">← MOD一覧へ戻る</a><br>
+    <div class="tag">MC Multi</div>
+    <h1>MineColonies ガイド</h1>
+    <p class="sub">住人を呼んで、自分の町を作るMOD。<br>建物を建てると住人が働いて、木・食べ物・鉱石を集めてくれる。</p>
+    <nav>
+      <a href="#basics">まず知ること</a>
+      <a href="#start">はじめ方</a>
+      <a href="#order">建てる順番</a>
+      <a href="#builder">材料の渡し方</a>
+      <a href="#grow">町を育てる</a>
+      <a href="#faq">困ったとき</a>
+    </nav>
+  </header>
+
+  <h2 class="s7" id="basics">まず知っておくこと</h2>
+  <div class="tips">
+    <div class="tip">
+      <h3>自分では建てない</h3>
+      <p>建物は <span class="it">ビルダー</span>（建築家）の住人が建てる。こちらの仕事は「どこに何を建てるか決める」と「材料を渡す」。</p>
+    </div>
+    <div class="tip">
+      <h3>建物は「小屋ブロック」から</h3>
+      <p>建物ごとに <span class="it">小屋ブロック</span>（市庁舎・住居・農場など）がある。<span class="it">ビルドツール</span> で置き場所と見た目を決めて置く。</p>
+    </div>
+    <div class="tip">
+      <h3>困ったら住人の頭の上を見る</h3>
+      <p>何か欲しいときは住人の頭にアイコンが出る。小屋ブロックを右クリックすると、欲しい物が一覧で見られる。</p>
+    </div>
+  </div>
+
+  <h2 class="s1" id="start">はじめ方</h2>
+  <div class="steps">
+    <div class="step">
+      <h3>支給キャンプ（または支給船）を作って置く</h3>
+      <p>陸なら <span class="it">支給キャンプ</span>、海なら <span class="it">支給船</span>。置くと小さな拠点が建ち、中のチェストに最初に使う物が入っている。</p>
+      <div class="recipes">
+        <div class="rc"><div class="t">支給キャンプ</div>
+          <div class="grid3"><span></span><span></span><span></span><span>チェ<br>スト</span><span></span><span>チェ<br>スト</span><span>チェ<br>スト</span><span>チェ<br>スト</span><span>チェ<br>スト</span></div>
+          <div class="d">チェスト5個。平らで広い場所に置く</div></div>
+        <div class="rc"><div class="t">支給船</div>
+          <div class="grid3"><span></span><span></span><span></span><span>ボー<br>ト</span><span></span><span>ボー<br>ト</span><span>ボー<br>ト</span><span>ボー<br>ト</span><span>ボー<br>ト</span></div>
+          <div class="d">ボート5個。海や大きな湖に置く</div></div>
+      </div>
+      <p class="note">置く前に右クリックで場所の確認画面が出る。建てられない場所だと置けない。レシピは JEI（<kbd>R</kbd>）でも見られる</p>
+    </div>
+    <div class="step">
+      <h3>市庁舎を置いて町を作る</h3>
+      <p><span class="it">市庁舎</span> の小屋ブロックを置くと町（コロニー）ができ、住人が何人かやって来る。町の名前もここで決める。</p>
+      <div class="recipes">
+        <div class="rc"><div class="t">ビルドツール</div>
+          <div class="grid3"><span></span><span>丸石</span><span></span><span></span><span>棒</span><span></span><span></span><span>棒</span><span></span></div>
+          <div class="d">建物を置くための道具。必ず1本持っておく</div></div>
+        <div class="rc"><div class="t">市庁舎</div>
+          <div class="grid3"><span>板材</span><span>ビルド<br>ツール</span><span>板材</span><span>板材</span><span>ビルド<br>ツール</span><span>板材</span><span>板材</span><span>板材</span><span>板材</span></div>
+          <div class="d">支給キャンプの中に入っていなければ作る</div></div>
+      </div>
+      <p class="note">町の範囲は市庁舎のまわり。ほかの人の町の近くには作れないので、離れた場所を選ぶ</p>
+    </div>
+    <div class="step">
+      <h3>建築事務所（ビルダーの家）を建てる</h3>
+      <p>最初に建てる建物。ここに住人が1人ついて <span class="it">ビルダー</span> になり、ほかの建物を建てられるようになる。</p>
+      <div class="recipes">
+        <div class="rc"><div class="t">建築事務所</div>
+          <div class="grid3"><span>板材</span><span>ビルド<br>ツール</span><span>板材</span><span>板材</span><span>木の<br>ドア</span><span>板材</span><span>板材</span><span>板材</span><span>板材</span></div>
+          <div class="d">ほかの小屋ブロックも、だいたい「板材＋ビルドツール＋何か」の形</div></div>
+      </div>
+    </div>
+    <div class="step">
+      <h3>ビルドツールで建物を置く</h3>
+      <ul>
+        <li>小屋ブロックを持った状態で <span class="it">ビルドツール</span> を右クリック</li>
+        <li>建物の <b>見た目（スタイル）</b> を選ぶ。矢印で回転・移動して場所を決める</li>
+        <li>確定すると、ビルダーに <span class="it">作業の指示</span> が入る</li>
+      </ul>
+      <p class="note">ビルドツールのボタン名は英語のまま。<a href="./#colony-words">英語と日本語の対訳はこちら</a></p>
+    </div>
+    <div class="step">
+      <h3>住人に話しかけてチュートリアルを進める</h3>
+      <p>町ができると、住人から「ようこそ」「はじめての建物」などの <span class="it">チュートリアルクエスト</span> が届く。言われた順に建てていけば、自然に町が回り始める。</p>
+    </div>
+  </div>
+
+  <h2 class="s2" id="order">序盤に建てる順番</h2>
+  <p class="lead">迷ったらこの順番で。数字が若いほど先に。</p>
+  <div class="order">
+    <div><span class="n">1</span><b>建築事務所</b>ビルダーが住む。これがないと何も建たない</div>
+    <div><span class="n">2</span><b>住居</b>住人の家。レベル1つにつき1人住める（最大5人）<br><small>英語：Residence</small></div>
+    <div><span class="n">3</span><b>植林場</b>木こりが木を切って苗を植える。建材の木が自動で集まる<br><small>英語：Forester's Hut</small></div>
+    <div><span class="n">4</span><b>農場 ＋ 畑</b>農家が小麦などを育てる。畑ブロックを近くに置いて、農場に登録する<br><small>英語：Farm / Field</small></div>
+    <div><span class="n">5</span><b>食堂</b>料理人がご飯を作って住人に配る。お腹がすくと働かなくなる<br><small>英語：Dining Hall</small></div>
+    <div><span class="n">6</span><b>倉庫 ＋ 郵便局</b>倉庫に物をしまい、配達人が必要な所へ運ぶ。材料渡しがぐっと楽になる<br><small>英語：Warehouse / Courier's Hut</small></div>
+    <div><span class="n">7</span><b>鉱坑</b>鉱夫が地下を掘って石や鉱石を集める<br><small>英語：Mine</small></div>
+    <div><span class="n">8</span><b>ガードタワー</b>見張りが町を守る。夜の襲撃に備える<br><small>英語：Guard Tower</small></div>
+    <div><span class="n">9</span><b>大学</b>研究で新しい建物や便利な効果が解放される<br><small>英語：University</small></div>
+  </div>
+  <p class="note">酒場（Tavern）は1つの町に1軒だけ建てられる。住人が4人住めて、旅人も来るようになる</p>
+
+  <h2 class="s3" id="builder">ビルダーに材料を渡す</h2>
+  <div class="tips">
+    <div class="tip">
+      <h3>何が足りないか見る</h3>
+      <ol>
+        <li><b>建築事務所</b> の小屋ブロックを右クリック</li>
+        <li>足りない材料が一覧で出る</li>
+      </ol>
+      <p class="en">町全体の「欲しい物」は <span class="it">クリップボード</span> でまとめて見られる。<span class="it">リソーススクロール</span> はビルダーの必要材料だけのメモ</p>
+    </div>
+    <div class="tip">
+      <h3>渡し方</h3>
+      <ul>
+        <li>材料を持って一覧の <span class="b">満たす</span> を押す</li>
+        <li>または建築事務所の <span class="b">インベントリ</span> に直接入れる</li>
+      </ul>
+      <p class="en">倉庫と郵便局を建てたあとは、倉庫に入れておけば配達人が運んでくれる</p>
+    </div>
+    <div class="tip">
+      <h3>道具も欲しがる</h3>
+      <p>木こりは斧、鉱夫はツルハシ、農家はクワ…と、仕事の道具を欲しがる。頭にアイコンが出たら、その建物を開いて渡す。</p>
+    </div>
+  </div>
+
+  <h2 class="s4" id="grow">町を育てる</h2>
+  <div class="tips">
+    <div class="tip">
+      <h3>建物のレベルを上げる</h3>
+      <ol>
+        <li>小屋ブロックを右クリック</li>
+        <li><span class="b">建築オプション</span> → <span class="b">アップグレード</span></li>
+      </ol>
+      <p class="en">ほかの建物は市庁舎のレベルまでしか上げられない。ビルダーも、自分の建築事務所のレベルまでの建物しか建てられない。行き詰まったら、市庁舎と建築事務所を先に上げる</p>
+    </div>
+    <div class="tip">
+      <h3>住人を増やす</h3>
+      <p>住人の数の上限は、住居・酒場などの <b>ベッドの数</b>。部屋が空いていて食べ物があれば、新しい住人が来る。</p>
+      <p class="en">住居を建てる・レベルを上げる、が基本。部屋より住人が多いと「住宅」の幸福度が下がる</p>
+    </div>
+    <div class="tip">
+      <h3>食べ物を切らさない</h3>
+      <p>農場の農家は <b>畑</b> ブロックで育てる。畑を右クリックすると、植える種と広さを決められる。収穫した物を食堂の料理人がご飯にする。</p>
+      <p class="en">サトウキビ・竹・サボテンなどは「栽培場」で育てる</p>
+    </div>
+    <div class="tip">
+      <h3>夜の襲撃に備える</h3>
+      <p>町が大きくなると、夜に蛮族や海賊などが攻めてくる。<span class="it">ガードタワー</span> や <span class="it">兵舎</span> で見張りを増やしておく。</p>
+      <p class="en">見張りが少ないと「ガード数」の幸福度も下がる</p>
+    </div>
+    <div class="tip">
+      <h3>幸福度を見る</h3>
+      <p>市庁舎を右クリック → <span class="b">市民</span> で、住宅・食べ物・ガード数などの顔マークが見られる。赤い顔のところを直すと、住人がよく働く。</p>
+    </div>
+    <div class="tip">
+      <h3>研究する</h3>
+      <p><span class="it">大学</span> を建てると研究ができる。新しい建物の解放や、住人が強くなる効果などがある。研究には材料と時間がかかる。</p>
+    </div>
+  </div>
+
+  <h2 class="s6" id="faq">困ったとき</h2>
+  <div class="faq">
+    <details>
+      <summary>ビルダーが動かない・建たない</summary>
+      <ul>
+        <li>建築事務所を開いて、足りない材料がないか見る</li>
+        <li>建物のレベルが、建築事務所や市庁舎のレベルより上になっていないか見る</li>
+        <li>夜は寝ているので、朝まで待つ</li>
+      </ul>
+    </details>
+    <details>
+      <summary>住人が働かない</summary>
+      <ul>
+        <li>お腹がすいていないか（食堂があるか、食べ物が足りているか）</li>
+        <li>仕事の道具を欲しがっていないか（頭のアイコン）</li>
+        <li>建物に住人が割り当てられているか（小屋ブロックを開くと働き手が見られる）</li>
+      </ul>
+    </details>
+    <details>
+      <summary>自分の町がどこか分からなくなった</summary>
+      <p>チャットで <b>/mc whereami</b> と打つと、近くの町と、町の中心までの距離が出る。ミニマップの地点登録（<kbd>B</kbd>）で市庁舎の場所を覚えておくと楽。</p>
+    </details>
+    <details>
+      <summary>友達の町を手伝いたい</summary>
+      <p>町の中では、持ち主が許可した人しかブロックを壊したり置いたりできない。手伝うときは、町の持ち主に <b>市庁舎 → コロニー権限</b> で追加してもらう。</p>
+    </details>
+    <details>
+      <summary>セリフや画面が英語のまま</summary>
+      <p>パックの日本語化（MCMulti-JP）が有効になっているか確認。ESC →「リソースパック」で上の方にあればOK。ビルドツールの分類名だけは英語のまま（<a href="./#colony-words">対訳表</a>）。</p>
+    </details>
+  </div>
+
+  <footer>
+    MineColonies 1.21.1 版（MC Multi パック）をもとに書いています。<br>
+    もっと詳しく：<a href="https://wiki.minecolonies.ldtteam.com/" target="_blank" rel="noopener">MineColonies 公式Wiki（英語）</a> ／ <a href="./">MOD一覧へ戻る</a>
+  </footer>
+</div>
+</body>
+</html>

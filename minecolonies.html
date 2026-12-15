@@ -34,7 +34,7 @@
 
   h2 { font-family: "DotGothic16"; font-size: 24px; margin: 28px 0 10px; display: flex; align-items: center; gap: 10px; scroll-margin-top: 12px; }
   h2::after { content: ""; flex: 1; height: 3px; background: currentColor; opacity: .25; border-radius: 2px; }
-  .s1 { color: #2a6b42; } .s2 { color: #23628f; } .s3 { color: #b0452e; } .s4 { color: #6b4fa0; } .s6 { color: #8a5a1f; } .s7 { color: #2f7d7a; }
+  .s1 { color: #2a6b42; } .s2 { color: #23628f; } .s3 { color: #b0452e; } .s4 { color: #6b4fa0; } .s6 { color: #8a5a1f; } .s5 { color: #a03a6a; } .s7 { color: #2f7d7a; }
 
   .lead { font-size: 15px; color: #444; line-height: 1.8; margin-bottom: 10px; }
   .tips { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
@@ -72,7 +72,7 @@
   .faq summary { cursor: pointer; font-size: 16px; font-weight: 800; color: var(--bg); }
   .faq details[open] summary { margin-bottom: 6px; }
   .faq p, .faq li { font-size: 15px; line-height: 1.8; color: #444; }
-  .faq ul { padding-left: 1.3em; }
+  .faq ul, .faq ol { padding-left: 1.3em; }
 
   .note { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
   a { color: var(--green); }
@@ -93,6 +93,7 @@
       <a href="#builder">材料の渡し方</a>
       <a href="#grow">町を育てる</a>
       <a href="#faq">困ったとき</a>
+      <a href="#emushi">エムシが分からなかったこと</a>
     </nav>
   </header>
 
@@ -267,6 +268,39 @@
     <details>
       <summary>セリフや画面が英語のまま</summary>
       <p>パックの日本語化（MCMulti-JP）が有効になっているか確認。ESC →「リソースパック」で上の方にあればOK。ビルドツールの分類名だけは英語のまま（<a href="./#colony-words">対訳表</a>）。</p>
+    </details>
+  </div>
+
+  <h2 class="s5" id="emushi">エムシが分からなかったこと</h2>
+  <div class="faq">
+    <details>
+      <summary>住人に農業をさせるには？</summary>
+      <ol>
+        <li><span class="it">農場</span> を置いて、ビルダーに建ててもらう</li>
+        <li>農場ブロックを右クリックして、働き手（農家）に手の空いている住人を選ぶ（自動で決まることもある）</li>
+        <li><span class="it">畑</span> ブロック（かかしの見た目）を農場の近くの平らな所に置く。右クリックで <b>植える種</b>（小麦・ジャガイモ・ニンジンなど）と <b>広さ</b> を決める</li>
+        <li>農場の画面で、置いた畑を農場に割り当てる（自動のこともある）</li>
+      </ol>
+      <ul>
+        <li>1つの農場が持てる畑の数は、<b>農場のレベル</b>で増える。畑を増やしたいときは農場を強化する</li>
+        <li>農家は <b>クワと種</b> を使う。倉庫に入れておくか、直接渡す</li>
+        <li>サトウキビ・竹・サボテンなどは、別の小屋 <span class="it">栽培場</span> で育てる</li>
+      </ul>
+    </details>
+    <details>
+      <summary>住める人数の上限を増やすには？</summary>
+      <p>町の画面の「31/20」のような表示は、<b>住人の数 / 住める部屋の数</b>。部屋が足りないと幸福度が下がる。</p>
+      <ul>
+        <li><span class="it">住居</span>：1軒にレベルと同じ人数が住める（レベル1で1人〜レベル5で5人）。新しく建てるより、今ある住居をレベル5まで上げる方が場所をとらない</li>
+        <li><span class="it">酒場</span>：1軒に4人まで住める（町に1軒だけ）</li>
+        <li><span class="it">ガードタワー</span>・<span class="it">兵舎</span>：ガードはここに住むので、住居の部屋がほかの住人に回せる</li>
+      </ul>
+      <p>強化は、小屋ブロックを右クリック → <span class="b">建築オプション</span> → <span class="b">アップグレード</span> でビルダーに頼む。</p>
+    </details>
+    <details>
+      <summary>木こりのセリフが「%1%d」のような記号だらけになる</summary>
+      <p>バグではなく、MineColonies に入っている日本語訳の<b>書き間違い</b>。「○個の○○をレベル○にしてくれるのを、まだ待っています！」という、建物の強化を待っているセリフ。<code>/mc whereami</code> の結果も同じ理由で崩れることがある。</p>
+      <p>直した翻訳は、次のパック更新で配る予定。それまでは上の意味だと思って読んでください。</p>
     </details>
   </div>
 
